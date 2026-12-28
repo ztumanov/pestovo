@@ -1,0 +1,407 @@
+[
+  {
+    "id": "about",
+    "title": "О санатории",
+    "parent": "",
+    "body": "",
+    "image": "",
+    "file": "",
+    "fileTitle": ""
+  },
+  {
+    "id": "info",
+    "title": "Общая информация",
+    "parent": "about",
+    "body": "",
+    "image": "",
+    "file": "",
+    "fileTitle": ""
+  },
+  {
+    "id": "institution",
+    "title": "Основные сведения об учреждении",
+    "parent": "info",
+    "body": "",
+    "image": "",
+    "file": "",
+    "fileTitle": ""
+  },
+  {
+    "id": "management",
+    "title": "Руководство",
+    "parent": "info",
+    "body": "",
+    "image": "",
+    "file": "",
+    "fileTitle": ""
+  },
+  {
+    "id": "history",
+    "title": "История",
+    "parent": "info",
+    "body": "",
+    "image": "",
+    "file": "",
+    "fileTitle": ""
+  },
+  {
+    "id": "documents",
+    "title": "Документация",
+    "parent": "about",
+    "body": "",
+    "image": "",
+    "file": "",
+    "fileTitle": ""
+  },
+  {
+    "id": "general",
+    "title": "Учредительные и общие документы",
+    "parent": "documents",
+    "body": "",
+    "image": "",
+    "file": "",
+    "fileTitle": ""
+  },
+  {
+    "id": "licenses",
+    "title": "Лицензии и стандарты",
+    "parent": "documents",
+    "body": "",
+    "image": "",
+    "file": "",
+    "fileTitle": ""
+  },
+  {
+    "id": "procurement",
+    "title": "Закупки",
+    "parent": "documents",
+    "body": "",
+    "image": "",
+    "file": "",
+    "fileTitle": ""
+  },
+  {
+    "id": "privacy",
+    "title": "Персональные данные",
+    "parent": "documents",
+    "body": "",
+    "image": "",
+    "file": "",
+    "fileTitle": ""
+  },
+  {
+    "id": "forms",
+    "title": "Бланки и порядок обращений",
+    "parent": "documents",
+    "body": "",
+    "image": "",
+    "file": "",
+    "fileTitle": ""
+  },
+  {
+    "id": "finance",
+    "title": "Финансовые документы",
+    "parent": "documents",
+    "body": "",
+    "image": "",
+    "file": "",
+    "fileTitle": ""
+  },
+  {
+    "id": "integrity",
+    "title": "Противодействие коррупции",
+    "parent": "about",
+    "body": "",
+    "image": "",
+    "file": "",
+    "fileTitle": ""
+  },
+  {
+    "id": "acts",
+    "title": "Нормативные правовые и иные акты",
+    "parent": "integrity",
+    "body": "",
+    "image": "",
+    "file": "",
+    "fileTitle": ""
+  },
+  {
+    "id": "expertise",
+    "title": "Антикоррупционная экспертиза",
+    "parent": "integrity",
+    "body": "",
+    "image": "",
+    "file": "",
+    "fileTitle": ""
+  },
+  {
+    "id": "guidance",
+    "title": "Методические материалы",
+    "parent": "integrity",
+    "body": "",
+    "image": "",
+    "file": "",
+    "fileTitle": ""
+  },
+  {
+    "id": "declarations",
+    "title": "Формы документов для заполнения",
+    "parent": "integrity",
+    "body": "",
+    "image": "",
+    "file": "",
+    "fileTitle": ""
+  },
+  {
+    "id": "income",
+    "title": "Сведения о доходах, расходах, имуществе и обязательствах имущественного характера",
+    "parent": "integrity",
+    "body": "",
+    "image": "",
+    "file": "",
+    "fileTitle": ""
+  },
+  {
+    "id": "commission",
+    "title": "Комиссия по противодействию коррупции",
+    "parent": "integrity",
+    "body": "",
+    "image": "",
+    "file": "",
+    "fileTitle": ""
+  },
+  {
+    "id": "report",
+    "title": "Обратная связь для сообщений о фактах коррупции",
+    "parent": "integrity",
+    "body": "",
+    "image": "",
+    "file": "",
+    "fileTitle": ""
+  },
+  {
+    "id": "gallery",
+    "title": "Галерея",
+    "parent": "about",
+    "body": "",
+    "image": "",
+    "file": "",
+    "fileTitle": ""
+  },
+  {
+    "id": "testimonials",
+    "title": "Отзывы",
+    "parent": "about",
+    "body": "",
+    "image": "",
+    "file": "",
+    "fileTitle": ""
+  },
+  {
+    "id": "jobs",
+    "title": "Вакансии",
+    "parent": "about",
+    "body": "",
+    "image": "",
+    "file": "",
+    "fileTitle": ""
+  },
+  {
+    "id": "news",
+    "title": "Новости",
+    "parent": "about",
+    "body": "",
+    "image": "",
+    "file": "",
+    "fileTitle": ""
+  },
+  {
+    "id": "stay",
+    "title": "Размещение",
+    "parent": "",
+    "body": "",
+    "image": "",
+    "file": "",
+    "fileTitle": ""
+  },
+  {
+    "id": "rooms",
+    "title": "Номерной фонд и условия проживания",
+    "parent": "stay",
+    "body": "",
+    "image": "",
+    "file": "",
+    "fileTitle": ""
+  },
+  {
+    "id": "guests",
+    "title": "Информация для гостей",
+    "parent": "stay",
+    "body": "",
+    "image": "",
+    "file": "",
+    "fileTitle": ""
+  },
+  {
+    "id": "prices",
+    "title": "Цены и оплата",
+    "parent": "stay",
+    "body": "",
+    "image": "",
+    "file": "",
+    "fileTitle": ""
+  },
+  {
+    "id": "medical",
+    "title": "Лечение",
+    "parent": "",
+    "body": "",
+    "image": "",
+    "file": "",
+    "fileTitle": ""
+  },
+  {
+    "id": "programs",
+    "title": "Медицинская деятельность",
+    "parent": "medical",
+    "body": "",
+    "image": "",
+    "file": "",
+    "fileTitle": ""
+  },
+  {
+    "id": "care",
+    "title": "Виды медицинской помощи",
+    "parent": "medical",
+    "body": "",
+    "image": "",
+    "file": "",
+    "fileTitle": ""
+  },
+  {
+    "id": "doctors",
+    "title": "Медицинские работники",
+    "parent": "medical",
+    "body": "",
+    "image": "",
+    "file": "",
+    "fileTitle": ""
+  },
+  {
+    "id": "medicines",
+    "title": "Лекарственное обеспечение",
+    "parent": "medical",
+    "body": "",
+    "image": "",
+    "file": "",
+    "fileTitle": ""
+  },
+  {
+    "id": "food",
+    "title": "Питание",
+    "parent": "",
+    "body": "",
+    "image": "",
+    "file": "",
+    "fileTitle": ""
+  },
+  {
+    "id": "services",
+    "title": "Услуги",
+    "parent": "",
+    "body": "",
+    "image": "",
+    "file": "",
+    "fileTitle": ""
+  },
+  {
+    "id": "paid",
+    "title": "Платные услуги",
+    "parent": "services",
+    "body": "",
+    "image": "",
+    "file": "",
+    "fileTitle": ""
+  },
+  {
+    "id": "leisure",
+    "title": "Сервис и отдых",
+    "parent": "services",
+    "body": "",
+    "image": "",
+    "file": "",
+    "fileTitle": ""
+  },
+  {
+    "id": "contacts",
+    "title": "Контакты",
+    "parent": "",
+    "body": "",
+    "image": "",
+    "file": "",
+    "fileTitle": ""
+  },
+  {
+    "id": "directions",
+    "title": "Контактная информация и схема проезда",
+    "parent": "contacts",
+    "body": "",
+    "image": "",
+    "file": "",
+    "fileTitle": ""
+  },
+  {
+    "id": "authorities",
+    "title": "Вышестоящие и контролирующие органы",
+    "parent": "contacts",
+    "body": "",
+    "image": "",
+    "file": "",
+    "fileTitle": ""
+  },
+  {
+    "id": "appeals",
+    "title": "Обращения граждан",
+    "parent": "contacts",
+    "body": "",
+    "image": "",
+    "file": "",
+    "fileTitle": ""
+  },
+  {
+    "id": "faq",
+    "title": "Частые вопросы",
+    "parent": "appeals",
+    "body": "",
+    "image": "",
+    "file": "",
+    "fileTitle": ""
+  },
+  {
+    "id": "electronic",
+    "title": "Электронное обращение",
+    "parent": "appeals",
+    "body": "",
+    "image": "",
+    "file": "",
+    "fileTitle": ""
+  },
+  {
+    "id": "written",
+    "title": "Письменное обращение",
+    "parent": "appeals",
+    "body": "",
+    "image": "",
+    "file": "",
+    "fileTitle": ""
+  },
+  {
+    "id": "responsible",
+    "title": "Ответственные за работу с обращениями",
+    "parent": "appeals",
+    "body": "",
+    "image": "",
+    "file": "",
+    "fileTitle": ""
+  }
+]

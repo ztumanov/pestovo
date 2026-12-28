@@ -1,0 +1,189 @@
+{
+  "resortInfo": {
+    "name": "",
+    "fullName": "",
+    "shortName": "",
+    "opf": "",
+    "agency": "",
+    "location": "",
+    "address": "",
+    "phone": "",
+    "phoneDirect": "",
+    "fax": "",
+    "email": "",
+    "inn": "",
+    "kpp": "",
+    "directorName": "",
+    "directorRole": "",
+    "licence": "",
+    "licenceDate": "",
+    "workingHours": "",
+    "climatotherapyText": "",
+    "historyText": ""
+  },
+  "hero": {
+    "badge": "",
+    "titleFirstPart": "",
+    "titleSecondPart": "",
+    "subtitle": "",
+    "ctaText": "",
+    "defaultBackgroundMode": "",
+    "stats": [
+      {
+        "value": "",
+        "label": "",
+        "description": ""
+      }
+    ],
+    "showStats": false,
+    "slides": [
+      {
+        "id": "",
+        "type": "",
+        "url": ""
+      }
+    ]
+  },
+  "rooms": [
+    {
+      "id": "",
+      "name": "",
+      "category": "",
+      "area": 0,
+      "capacity": "",
+      "beds": "",
+      "view": "",
+      "price": 0,
+      "description": "",
+      "amenities": [
+        ""
+      ],
+      "image": "",
+      "photos": [
+        {
+          "image": ""
+        }
+      ]
+    }
+  ],
+  "medicalPrograms": [
+    {
+      "id": "",
+      "title": "",
+      "shortDesc": "",
+      "fullDesc": "",
+      "indications": [
+        ""
+      ],
+      "procedures": [
+        ""
+      ],
+      "duration": "",
+      "icon": "",
+      "image": ""
+    }
+  ],
+  "testimonials": [
+    {
+      "id": "",
+      "author": "",
+      "role": "",
+      "city": "",
+      "date": "",
+      "text": "",
+      "content": "",
+      "rating": 0,
+      "stayDate": "",
+      "verified": false,
+      "avatar": ""
+    }
+  ],
+  "faqs": [
+    {
+      "id": "",
+      "question": "",
+      "answer": "",
+      "category": ""
+    }
+  ],
+  "news": [
+    {
+      "id": "",
+      "title": "",
+      "date": "",
+      "image": "",
+      "excerpt": "",
+      "content": ""
+    }
+  ],
+  "images": {
+    "hero": "",
+    "suite": "",
+    "medical": "",
+    "nature": "",
+    "block": ""
+  },
+  "extraImages": {
+    "standardRoom": "",
+    "deluxeRoom": "",
+    "lobby": "",
+    "pool": "",
+    "dining": "",
+    "fitness": ""
+  },
+  "videos": {
+    "palaceDroneYoutube": "",
+    "alternativeYaltaYoutube": "",
+    "swallowsNestYoutube": "",
+    "crimeaCoastDroneYoutube": "",
+    "coastalNatureDirect": ""
+  },
+  "services": [
+    {
+      "id": "",
+      "title": "",
+      "category": "",
+      "description": "",
+      "image": ""
+    }
+  ],
+  "gallery": [
+    {
+      "id": "",
+      "src": "",
+      "category": "",
+      "title": ""
+    }
+  ],
+  "galleryCategories": [
+    {
+      "id": "",
+      "name": ""
+    }
+  ],
+  "documents": [
+    {
+      "id": "",
+      "title": "",
+      "code": "",
+      "category": "",
+      "categoryLabel": "",
+      "summary": "",
+      "pdfUrl": "",
+      "fileSize": "",
+      "uploadDate": "",
+      "originalText": ""
+    }
+  ],
+  "pages": [
+    {
+      "id": "",
+      "parent": "",
+      "title": "",
+      "body": "",
+      "image": "",
+      "file": "",
+      "fileTitle": ""
+    }
+  ]
+}
