@@ -22,7 +22,7 @@ async function backupRequest(action,id,confirmText,file){
     }
     const response=await fetch('/api/backups.php',options);
     if(owner!==viewer)return;
-    if(!response.ok)throw Error(({401:'Войдите в кабинет заново.',403:'Нет доступа или сеанс устарел.',409:'Этот архив уже есть в списке.',413:'Архив превышает лимит загрузки сервера.',422:'Архив повреждён или подписан другим ключом. Восстановление не выполнено.',423:'Сайт занят. Повторите операцию через несколько секунд.'})[response.status]||'Сервер не подтвердил операцию. Обновите список и проверьте свободное место и журнал сервера.');
+    if(!response.ok)throw Error(({401:'Войдите в кабинет заново.',403:'Нет доступа или сеанс устарел.',409:'Этот архив уже есть в списке.',413:'Архив превышает лимит загрузки сервера.',422:'Архив повреждён или подписан другим ключом. Восстановление не выполнено.',507:'Недостаточно места для операции. Проверьте лимит копий и свободное место на хостинге.',423:'Сайт занят. Повторите операцию через несколько секунд.'})[response.status]||'Сервер не подтвердил операцию. Обновите список и проверьте свободное место и журнал сервера.');
     const data=await response.json();
     if(data.restored){
       alert('Сайт восстановлен. Страховочная копия сохранена. Все сеансы завершены, войдите заново.');
@@ -54,6 +54,7 @@ async function backupRequest(action,id,confirmText,file){
         if(confirm('Удалить архив от '+date+' с сервера? Отменить удаление нельзя.'))backupRequest('delete',entry.id);
       });
     }
+    if(data.quota)element('p','Архивы занимают '+(data.used/1e9).toFixed(2)+' из '+(data.quota/1e9).toFixed(1)+' ГБ.',list);
     element('p','Лимит загрузки PHP: '+data.limit+'. Для крупных копий используйте список на сервере.',list);
   }catch(e){status.textContent=e.message;}
   finally{backupBusy=false;copies.querySelectorAll('button,input').forEach(el=>el.disabled=false);}

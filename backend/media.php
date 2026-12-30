@@ -10,10 +10,10 @@ const MEDIA_MIME=[
 ];
 
 function mediaDir(): string {
-    return getenv('SITE_MEDIA_DIR') ?: dirname(__DIR__).'/var/media';
+    return siteOption('SITE_MEDIA_DIR') ?: dirname(__DIR__).'/var/media';
 }
 function mediaQuota(): int {
-    return (int)(getenv('SITE_MEDIA_QUOTA') ?: 10000000000);
+    return (int)(siteOption('SITE_MEDIA_QUOTA') ?: 10000000000);
 }
 function mediaRight(string $kind): string {
     return in_array($kind,['pdf','docx'],true)?'documents':'media';
@@ -139,4 +139,3 @@ function removeMediaFiles(string $path): void {
 function mediaTotal(PDO $db): int {
     return (int)$db->query('SELECT SUM(bytes_total) FROM media_files')->fetchColumn();
 }
-

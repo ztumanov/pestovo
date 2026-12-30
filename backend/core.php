@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/runtime.php';
 
 const SECTIONS = ['resortInfo','hero','rooms','medicalPrograms','testimonials',
     'faqs','news','images','extraImages','videos','services','gallery',
@@ -8,7 +9,7 @@ const SECTIONS = ['resortInfo','hero','rooms','medicalPrograms','testimonials',
 function siteLock(){
     static $lock;
     if(!isset($lock)){
-        $folder=getenv('SITE_BACKUP_DIR') ?: dirname(__DIR__).'/var/backups';
+        $folder=siteOption('SITE_BACKUP_DIR') ?: dirname(__DIR__).'/var/backups';
         if(!is_dir($folder)&&!mkdir($folder,0700,true)&&!is_dir($folder))throw new RuntimeException();
         $lock=fopen($folder.'/.site.lock','c');
         if(!$lock||!flock($lock,LOCK_SH))throw new RuntimeException();
@@ -18,7 +19,7 @@ function siteLock(){
 
 function database(): PDO {
     if(PHP_SAPI!=='cli')siteLock();
-    $dsn = getenv('SITE_DSN');
+    $dsn = siteOption('SITE_DSN');
     if (!$dsn) {
         $dir = dirname(__DIR__).'/var';
         if (!is_dir($dir) && !mkdir($dir, 0700, true) && !is_dir($dir)) {
@@ -26,8 +27,8 @@ function database(): PDO {
         }
         $dsn = 'sqlite:'.$dir.'/site.sqlite';
     }
-    return new PDO($dsn, getenv('SITE_USER') ?: null, getenv('SITE_PASSWORD') ?: null,
-        [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+    return new PDO($dsn, siteOption('SITE_USER') ?: null, siteOption('SITE_PASSWORD') ?: null,
+        [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_EMULATE_PREPARES => false]);
 }
 
 function encodeData(mixed $value): string {
@@ -76,5 +77,3 @@ function publishedData(PDO $db): array {
     if (array_diff(SECTIONS,array_keys($data))) throw new RuntimeException('Incomplete import');
     return $data;
 }
-
-

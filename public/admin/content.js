@@ -21,6 +21,12 @@ function editFields(root,item,shape,changed) {
     const status=element('p','',root);
     status.textContent=!item.pdfUrl?'Файл не прикреплён':item.pdfUrl.startsWith('/documents/')?'Старая ссылка. Проверьте наличие файла и выберите его в медиатеке.':'Документ прикреплён';
     controls.status=status;
+    const hint=element('p','',root);
+    controls.accessibility=()=>{
+      hint.textContent=item.originalText?.trim()?'Текстовая версия заполнена. Сверьте её с файлом перед публикацией.':
+        'Текстовой версии нет. Проверьте разметку PDF для экранного доступа или добавьте полный текст документа ниже. Для сканов требуется распознавание и вычитка.';
+    };
+    controls.accessibility();
   }
   for(const [key,model] of Object.entries(shape)){
     if(key==='id') continue;
@@ -48,13 +54,14 @@ function editFields(root,item,shape,changed) {
       if(typeof model==='number'){input.type='number';input.min=0;input.step='any';}
       if(key==='rating'){input.min=1;input.max=5;input.step=1;}
       input.value=item[key]??'';
-      if(long) input.rows=key==='content'?9:4;
+      if(long) input.rows=['content','originalText'].includes(key)?9:4;
     }
     if(['pdfUrl','src','url','image','avatar','coastalNatureDirect'].includes(key) ||
         ['images','extraImages'].includes(document.querySelector('#cms select')?.value)) mediaButton(root,input,key,item,controls);
     input.oninput=()=>{
       if(key==='pdfUrl') controls.status.textContent=input.value?'Ссылка изменена':'Файл не прикреплён';
       item[key]=typeof model==='boolean'?input.checked:typeof model==='number'?input.valueAsNumber:input.value;
+      if(key==='originalText')controls.accessibility?.();
       changed();
     };
   }

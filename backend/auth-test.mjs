@@ -1,9 +1,10 @@
 import {spawn,execFileSync} from 'node:child_process';
 import assert from 'node:assert/strict';
 import {randomBytes} from 'node:crypto';
-import {mkdtempSync,rmSync,readFileSync,writeFileSync} from 'node:fs';
+import {existsSync,mkdtempSync,rmSync,readFileSync,writeFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
+if(existsSync('hosting.local.php')) throw Error('Run tests only in a local workspace without hosting.local.php');
 const dir=mkdtempSync(resolve('var/auth-test-'));
 const env={...process.env,SITE_MEDIA_DIR:dir+"/media",SITE_SESSION_DIR:dir+'/sessions',SITE_DSN:'sqlite:'+dir+'/test.db'};
 const php=resolve('.runtime/php/php.exe');
@@ -73,6 +74,16 @@ try {
   }
   const published=async()=>await (await fetch(url+'/api/site.php')).json();
   const original=await published();
+  async function checkCache(path){
+    const first=await fetch(url+path);
+    const tag=first.headers.get('etag');
+    assert(tag);
+    await first.arrayBuffer();
+    const next=await fetch(url+path,{headers:{'If-None-Match':tag}});
+    assert.equal(next.status,304);
+    return tag;
+  }
+  await checkCache('/api/site.php');
   await content({},'news',null,401);
   assert.deepEqual(await content(writer),['news']);
   await content(writer,'rooms',null,403);
@@ -140,11 +151,13 @@ try {
   await media(a,'delete',null,null,target,409);
   await content(a,'documents',{action:'publish',revision:3,data:docs});
   assert.equal(await (await fetch(url+doc.url)).text(),pdf);
+  const previousTag=await checkCache(doc.url);
   const range=await fetch(url+doc.url,{headers:{Range:'bytes=0-3'}});
   assert.equal(range.status,206);
   assert.equal(await range.text(),'%PDF');
   const replacement=await media(a,'replace',pdf+'\n','new.pdf',target);
   assert.equal(replacement.url,doc.url);
+  assert.notEqual(await checkCache(doc.url),previousTag);
   assert.equal(await (await fetch(url+doc.url)).text(),pdf+'\n');
   await media(a,'replace',pdf,'again.pdf',target,409);
   await content(a,'documents',{action:'publish',revision:4,data:original.documents});
@@ -222,11 +235,3 @@ try {
   if(server && server.exitCode===null) {server.kill();await new Promise(r=>server.once('exit',r))}
   rmSync(dir,{recursive:true,maxRetries:3});
 }
-
-
-
-
-
-
-
-

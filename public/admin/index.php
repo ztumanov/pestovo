@@ -1,5 +1,7 @@
 <?php
-header("Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
+require_once dirname(__DIR__,2).'/backend/runtime.php';
+header('X-Robots-Tag: noindex, nofollow');
+header("Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
 header('Cache-Control: no-store');
 ?>
 <!doctype html>
@@ -52,9 +54,3 @@ input[type=checkbox]{display:inline;width:18px;height:18px;margin:6px;vertical-a
 <div id="work"><header><button id="toggleRail">Меню</button><a href="/" target="_blank" rel="noopener">Открыть сайт ↗</a>
 <section hidden><p></p><button id="logout">Выйти</button><button id="logoutAll">Выйти на всех устройствах</button></section>
 </header><h1 id="deskTitle">Обзор</h1><div id="backups" hidden></div><div id="overview"></div><button id="openLibrary" hidden>Медиатека и документы</button><dialog id="library" aria-label="Медиатека"></dialog><div id="cms" hidden></div><div id="staffMessage" role="status"></div><div id="workspace" hidden></div></div></div></main><script src="staff.js"></script><script src="content.js"></script><script src="media.js"></script><script src="pages.js"></script><script src="backups.js"></script><script src="desk.js"></script><script src="login.js"></script></html>
-
-
-
-
-
-

@@ -15,20 +15,29 @@ try{
  page.setDefaultTimeout(4500)
  await page.goto('http://127.0.0.1:18846/')
  await page.locator('h1').waitFor()
+ if(width===1440){
+   await page.evaluate(()=>window.scrollTo({top:900,behavior:'instant'}))
+   await page.waitForFunction(()=>document.querySelector('#top').classList.contains('scrolled'))
+   assert(Math.abs((await page.locator('nav').boundingBox()).y)<2)
+   await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}))
+ }
  await page.evaluate(()=>document.fonts.ready)
  if(width===1024) await page.waitForTimeout(1100)
  await page.screenshot({path:'var/home-'+width+'.png'})
- assert.equal(await page.locator('nav a').count(),6)
+ const d=await (await page.request.get('http://127.0.0.1:18846/api/site.php')).json()
+ assert.equal(await page.locator('nav a').count(),d.pages.filter(p=>!p.parent).length)
  await page.locator('.climate [role=status] button').waitFor()
- assert.equal(await page.locator('.albumGrid button').count(),6)
- await page.locator('.expandAlbum').click()
- assert.equal(await page.locator('.albumGrid button').count(),9)
+ assert.equal(await page.locator('.albumGrid button').count(),Math.min(6,d.gallery.length))
+ if(d.gallery.length>6)await page.locator('.expandAlbum').click()
+ assert.equal(await page.locator('.albumGrid button').count(),d.gallery.length)
  await page.locator('.albumFilters button').nth(1).click()
- assert.equal(await page.locator('.albumGrid button').count(),3)
+ assert.equal(await page.locator('.albumGrid button').count(),Math.min(6,d.gallery.filter(p=>p.category===d.galleryCategories[0].id).length))
  assert(await page.locator('.scene img').evaluate(img=>img.naturalWidth>0))
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
  if(width===1440||width===390){
    await page.evaluate(async()=>{for(const img of document.images)img.loading='eager';await Promise.all([...document.images].map(img=>img.decode().catch(()=>{})))})
+   await page.locator('.albumFilters button').first().click()
+   await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}))
    await page.screenshot({path:'var/full-'+width+'.png',fullPage:true})
    await page.locator('.roomGrid a').first().click()
    await page.locator('dialog .cross').click()
@@ -47,11 +56,19 @@ try{
  await page.locator('.controls button').nth(1).click()
  assert((await page.locator('.controls span').innerText()).startsWith('02'))
  if(width<961) await page.locator('button.mobile').click()
- await page.locator('nav button').click()
+ const disclosure=page.locator('nav .disclose').first()
+ await disclosure.press('Enter')
+ await page.locator('.subnav a').first().waitFor()
+ await page.keyboard.press('Tab')
+ assert(await page.locator('.subnav a:focus').count())
+ await page.keyboard.press('Escape')
+ assert(await page.locator('.disclose:focus').count())
+ assert.equal(await page.locator('.subnav').count(),0)
+ await page.locator('nav .siteSearch').click()
  await page.locator('dialog input').fill('лиценз')
  await page.keyboard.press('Escape')
- if(width<961) await page.locator('button.mobile').click()
- await page.locator('nav button').click()
+ if(width<961&&!await page.locator('nav').isVisible()) await page.locator('button.mobile').click()
+ await page.locator('nav .siteSearch').click()
  const title=(await (await page.request.get('http://127.0.0.1:18846/api/site.php')).json()).documents.at(-1).title
  await page.locator('dialog input').fill(title)
  await page.locator('dialog .result').first().click()
@@ -62,18 +79,27 @@ try{
  }
  await visit('#/sitemap')
  const list=await page.locator('.tree a').evaluateAll(nodes=>nodes.map(a=>a.hash))
- assert(list.length>=40)
- if(width===1440||width===390){
+ assert.equal(list.length,d.pages.length); assert.equal(new Set(list).size,list.length)
+ {
+   const pending=[]
    await page.screenshot({path:'var/map-'+width+'.png',fullPage:true})
    for(const path of list){
      await visit(path)
      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),path)
      assert.equal(await page.locator('main h1').count(),1)
-     for(const link of await page.locator('.related a').evaluateAll(nodes=>nodes.map(a=>a.hash)))assert(list.includes(link))
+     if(await page.locator('.pending').count())pending.push(path)
+     for(const link of await page.locator('main a[href^="#/"]').evaluateAll(nodes=>nodes.map(a=>a.hash.split('?')[0])))assert(link==='#/'||list.includes(link),link)
    }
-   console.log(list.length,'routes')
+   console.log(list.length,'routes',width===1440?pending:pending.length)
  }
  await visit('#/stay/rooms')
+ if(width<=960){
+   const menu=page.locator('.sectionMenu button')
+   await menu.press('Enter')
+   await page.locator('.sectionMenu a[aria-current=page]').waitFor()
+   await page.keyboard.press('Escape')
+   assert.equal(await menu.getAttribute('aria-expanded'),'false')
+ }
  await page.locator('#rooms .link').first().click()
  await page.locator('dialog .cross').click()
  await visit('#/about/gallery')
@@ -83,6 +109,17 @@ try{
  await visit('#/about/documents')
  await page.locator('#documents input').fill('неизвестныйдокумент')
  await page.getByText('Документы не найдены').waitFor()
+ await page.getByRole('button',{name:'Сбросить фильтры'}).click()
+ await page.locator('#documents summary').first().click()
+ assert.equal(await page.locator('#documents details[open]').count(),1)
+ await visit('#/about/testimonials')
+ await page.locator('#testimonials .feedback button').click()
+ await page.locator('#review-error').filter({hasText:/Выберите оценку/}).waitFor()
+ await visit('#/medical')
+ await page.locator('.programList summary').first().click()
+ await page.locator('.programList button').first().click()
+ await page.locator('.programList dialog[open]').waitFor()
+ await page.keyboard.press('Escape')
  await visit('#/contacts/appeals/faq')
  await page.locator('#faq summary').first().click()
  assert.equal(await page.locator('#faq details[open]').count(),1)
@@ -93,9 +130,3 @@ try{
  await page.close()
  }
 }finally{await browser?.close();php.kill()}
-
-
-
-
-
-

@@ -30,7 +30,7 @@ function startStaffSession(): void {
     $secure = isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' && $_SERVER['HTTPS'] !== '';
     if (!$secure && !(PHP_SAPI === 'cli-server' && $_SERVER['REMOTE_ADDR'] === '127.0.0.1'
         && preg_match('/^127\.0\.0\.1(:[0-9]+)?$/D', $_SERVER['HTTP_HOST'] ?? ''))) failAuth(403);
-    $dir = (getenv('SITE_SESSION_DIR') ?: dirname(__DIR__).'/var/sessions');
+    $dir = (siteOption('SITE_SESSION_DIR') ?: dirname(__DIR__).'/var/sessions');
     if (!is_dir($dir) && !mkdir($dir,0700,true) && !is_dir($dir)) throw new RuntimeException();
     session_save_path($dir);
     session_name($secure ? '__Host-YPStaff' : 'YPStaff');
@@ -112,5 +112,3 @@ function loginStaff(PDO $db, array $body): void {
     resetStaffSession();
     $_SESSION += ['login'=>$login,'generation'=>(int)$row['generation'],'started'=>time(),'active'=>time()];
 }
-
-

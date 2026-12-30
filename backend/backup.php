@@ -10,16 +10,35 @@ const BACKUP_TABLES=[
 ];
 
 function backupDir(): string {
-    $dir=getenv('SITE_BACKUP_DIR') ?: dirname(__DIR__).'/var/backups';
+    $dir=siteOption('SITE_BACKUP_DIR') ?: dirname(__DIR__).'/var/backups';
     if (!is_dir($dir) && !mkdir($dir,0700,true) && !is_dir($dir)) throw new RuntimeException();
     return $dir;
 }
 function ensureCopy(bool $ok): void {
     if (!$ok) throw new RuntimeException('Backup operation failed');
 }
+class BackupCapacityException extends RuntimeException {}
+
+function backupUsage(): int {
+    $total=0;
+    foreach (new DirectoryIterator(backupDir()) as $file) {
+        if ($file->isFile() && !$file->isLink() && $file->getExtension()==='zip') $total+=$file->getSize();
+    }
+    return $total;
+}
+function backupQuota(): int {
+    return (int)(siteOption('SITE_BACKUP_QUOTA') ?: 0);
+}
+function requireBackupSpace(int $additional,int $working=0): void {
+    $limit=backupQuota();
+    if ($limit && backupUsage()+$additional>$limit) throw new BackupCapacityException('Archive quota exceeded');
+    $free=@disk_free_space(backupDir());
+    if ($working && $free!==false && $free<$working+100000000) throw new BackupCapacityException('Insufficient working space');
+}
 function backupKey(): string {
     $path=backupDir().'/.signing-key';
     if (!is_file($path)) {
+        if (siteConfig() || glob(backupDir().'/*.zip')) throw new RuntimeException('Missing backup key');
         $key=random_bytes(32);
         ensureCopy(file_put_contents($path,$key,LOCK_EX)===32);
         @chmod($path,0600);
@@ -72,6 +91,8 @@ function mediaParts(array $row): array {
     return $row['kind']==='webp'?[$key,$key.'.thumb']:[$key];
 }
 function createBackup(PDO $db,string $actor,string $type='manual'): string {
+    $estimate=mediaTotal($db);
+    requireBackupSpace($estimate,$estimate);
     $id=bin2hex(random_bytes(16));
     $path=backupPath($id);
     $tmp=$path.'.part';
@@ -121,6 +142,7 @@ function createBackup(PDO $db,string $actor,string $type='manual'): string {
         ensureCopy($zip->addFromString('signature',hash_hmac('sha256',$raw,backupKey())));
         ensureCopy($zip->close());
         checkArchive($tmp);
+        requireBackupSpace(filesize($tmp));
         ensureCopy(rename($tmp,$path));
         recordAccess($db,$actor,$id,'backup',['type'=>$type]);
         return $id;
@@ -131,14 +153,37 @@ function createBackup(PDO $db,string $actor,string $type='manual'): string {
         if(is_file($tmp))@unlink($tmp);
     }
 }
-function restoreBackup(PDO $db,string $actor,string $id): string {
+function restoreBackup(PDO $db,string $actor,string $id,bool $firstInstall=false): ?string {
     $path=backupPath($id);
     $meta=checkArchive($path);
     ensureCopy($meta['id']===$id);
-    $safety=createBackup($db,$actor,'automatic');
+    if ($firstInstall) {
+        ensureCopy(PHP_SAPI==='cli');
+        $rows=$db->query('SELECT section_id,payload,revision FROM site_sections')->fetchAll(PDO::FETCH_ASSOC);
+        ensureCopy(count($rows)===1 && $rows[0]['section_id']==='pages' &&
+            (int)$rows[0]['revision']===1 && $rows[0]['payload']===file_get_contents(__DIR__.'/pages.json'));
+        foreach (['content_history','review_queue','media_files'] as $table) {
+            ensureCopy(!$db->query("SELECT 1 FROM $table LIMIT 1")->fetchColumn());
+        }
+        $safety=null;
+    } else {
+        $safety=createBackup($db,$actor,'automatic');
+    }
     $zip=zipOpen($path);
     $dir=mediaDir();
     if(!is_dir($dir))ensureCopy(mkdir($dir,0700,true));
+    $free=@disk_free_space($dir);
+    $incoming=0;
+    foreach ($meta['files'] as $name=>$_) {
+        if (str_starts_with($name,'media/')) {
+            $entry=$zip->statName($name);
+            ensureCopy($entry!==false);
+            $incoming+=$entry['size'];
+        }
+    }
+    if ($incoming>mediaQuota() || ($free!==false && $free<$incoming+100000000)) {
+        throw new BackupCapacityException('Insufficient restore space');
+    }
     $previous=$db->query('SELECT storage_key FROM media_files')->fetchAll(PDO::FETCH_COLUMN);
     $new=[];
     $bytes=0;

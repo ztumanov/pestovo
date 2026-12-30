@@ -1,0 +1,127 @@
+/* Базовое управление с клавиатуры */
+:focus-visible,.feedback label:has(input[type=radio]:focus-visible){
+  outline:3px solid #fff!important;outline-offset:2px;box-shadow:0 0 0 7px #004937!important
+}
+.skip:not(:focus){clip-path:inset(100%);height:1px;overflow:hidden}
+.skip:focus{top:8px;left:8px;max-width:95vw;color:#022c22}
+.mast{flex-wrap:wrap;gap:12px clamp(14px,2vw,32px);padding-block:10px}
+.eye{min-height:44px;padding-left:16px}
+.eye span{display:inline}
+@media(max-width:850px){
+  .eye{flex:1 0 72%;border:0;padding:6px 0 0}
+  .mast .brand{flex-basis:73%!important}
+  .mast .brand{min-width:0;flex:1}.mast .phone,.mobile{min-width:32px;min-height:44px}
+}
+.inside .card-title{font-size:1.35rem;margin:20px 0 12px}
+.card-title:before,#reading-title:before{display:none}
+.feedback .score{display:block;margin:4px 0 16px}
+#review-error:empty{margin:0}
+.feedback fieldset{min-inline-size:0}
+.feedback .score,.feedback .agree,.feedback legend{color:white}
+.feedback input[type=radio]:checked+svg{outline:2px solid currentColor;outline-offset:2px}
+.guest p{display:block;overflow:visible}
+dialog .cross{min-width:38px;min-height:38px}
+a.link,button.link,.tree a,.agree a,footer a{text-decoration:underline;text-underline-offset:.18em}
+.albumGrid .caption{background:#001d16e8;padding:12px 16px}
+.photos .caption .ordinal{position:static;display:inline;background:none;font-size:.85em;padding:0}
+.reading body .weatherGrid,.reading body .forecast{display:grid;width:100%}
+.reading body .forecast>div{border:1px solid;padding:4px}
+.reading body .forecast>div span{white-space:normal}
+.reading body .forecast>div{grid-template-columns:minmax(0,1fr)}
+.reading body .climate .forecast{grid-template-columns:repeat(auto-fit,minmax(min(100%,7rem),1fr))!important}
+.reading .weatherGrid .current,.reading .weatherGrid .readings{width:auto}
+.reading .weatherGrid .current{flex-wrap:wrap}
+.reading .lightbox .photoNav>div{order:1;width:100%}
+.reading body .lightbox .photoNav{flex-wrap:wrap}
+.reading .feedback .agree{display:grid;grid-template-columns:auto minmax(0,1fr)}
+.weather-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px}
+.weather-actions button{text-decoration:underline;text-underline-offset:.18em}
+.reading .eye{order:initial}
+.reading .weatherGrid .forecast>div{min-width:0}
+.reading .weatherGrid .readings{min-width:0}
+.reading .weatherGrid .readings b{white-space:normal}
+.reading .weatherGrid .current small{white-space:normal}
+.reading .feedback :is(.score,legend,label){font-size:1rem}
+.reading .contacts p,.reading .guest>div{flex-wrap:wrap}
+.reading body .dialog .cross{position:static}
+.reading .feedback .agree input{grid-column:1}
+.reading body .feedback .agree span{grid-column:2}
+#reading-panel{padding:24px 0;border-block:2px solid}
+#reading-panel fieldset{border:0;min-width:0;padding:0;margin:20px 0}
+#reading-panel legend{font-weight:bold;padding:0;margin-bottom:6px}
+#reading-panel fieldset div,.reading-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#reading-title{margin:0 auto 0 0;font-size:1.35rem}
+#reading-panel button{min-height:44px;border:2px solid;border-radius:5px;padding:6px 14px}
+.reading{--fg:#101010;--bg:white;font-size:100%;scroll-behavior:auto}
+.reading[data-size="1"]{font-size:125%}
+.reading[data-size="2"]{font-size:150%}
+.reading[data-size="3"]{font-size:175%}
+.reading[data-size="4"]{font-size:200%}
+.reading[data-palette="1"]{--fg:white;--bg:black;color-scheme:dark}
+.reading[data-palette="2"]{--fg:#062c54;--bg:#d6edff}
+.reading[data-palette="3"]{--fg:#39220d;--bg:#fff0ce}
+.reading[data-palette="4"]{--fg:#ffea57;--bg:black;color-scheme:dark}
+.reading body{font-family:Arial,sans-serif}
+.reading[data-font="1"] body{font-family:Georgia,serif}
+.reading body,.reading body *{
+  min-inline-size:0;max-inline-size:100%;overflow-wrap:anywhere;white-space:normal;
+  background:var(--bg)!important;color:var(--fg)!important;border-color:var(--fg)!important;
+  font-family:inherit;letter-spacing:normal;line-height:1.55;box-shadow:none;
+  transition:none!important;animation:none!important;transform:none!important
+}
+.reading body :is(p,small,span,b,time,li,a,button,input,textarea,select,legend,label,summary,.caption,.kicker,.crumbs,.result,.score,.guest,.spec,.roomBody,.pending,.pageCopy,.feedback,.contacts,.readings,.forecast,.current,.row,.periods,.agree,.facts,.cta,.link,.intro,.mast,.brand,.docFilters,.tree,.related,.weatherGrid,.filters,.albumFilters,.story,.quick,.roomGrid,.location,.news,.split,.wrap,.photoNav,.visible,.cards) {font-size:1rem!important}
+.reading body :is(input,textarea)::placeholder{opacity:1;color:var(--fg)}
+.reading body :is(h1,h2,h3){font-size:1.25rem!important;letter-spacing:normal}
+.reading body h1{font-size:1.55rem!important}
+.reading body :is(section p,dialog p,.pageCopy p){white-space:pre-line}
+.reading[data-spacing="1"] body *{letter-spacing:.07em;word-spacing:.1em;line-height:1.75}
+.reading[data-spacing="2"] body *{letter-spacing:.12em;word-spacing:.16em;line-height:2}
+.reading .scene,.reading .hero:after,.reading nav a:after,.reading h2:before{display:none}
+.reading .intro{padding:30px 0;min-height:auto}
+.reading .intro p{max-width:70ch}
+.reading body svg{background:transparent!important;color:inherit!important;flex-shrink:0}
+.reading body a{text-decoration:underline;text-underline-offset:.16em}
+.reading body :is(button,input,textarea,select){border:2px solid;padding:6px;min-height:44px;border-radius:4px}
+.reading body :is(button[aria-pressed=true],button:hover,a:hover,a[aria-current],button:focus-visible,a:focus-visible),
+.reading body :is(button[aria-pressed=true],button:hover,a:hover,a[aria-current],button:focus-visible,a:focus-visible) *{background:var(--fg)!important;color:var(--bg)!important}
+.reading body :focus-visible{outline:3px dashed var(--fg)!important;outline-offset:2px;box-shadow:none!important}
+.reading body a[aria-current]{font-weight:bold;text-decoration:underline double}
+.reading body .feedback :is([type=checkbox],[type=radio]){accent-color:auto;min-height:24px;min-width:24px;opacity:1;position:static}
+.reading .feedback fieldset label{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap}
+.reading .feedback fieldset label svg{display:none}
+.reading .feedback fieldset label:after{content:attr(data-score)}
+.reading .feedback :is(input[name=author],textarea){border:2px solid}
+.reading .wrap{width:min(94%,1240px)}
+.reading body :is(.mast,nav .wrap,.row,.homeHeading,.facts .wrap>div,.cta,.kicker,.contacts p,.docFilters,.location p,.readings>div,.agree,.spec,.periods,.albumFilters,.related,.current,.result,footer .wrap,.photoNav,.feedback fieldset,.quick a,.link,.pageLinks a,.pending,.crumbs,.treatment a){flex-wrap:wrap;gap:12px}
+.reading .mast .phone{font-size:1rem}
+.reading .mast .brand img{width:50px;flex:none}
+.reading .mast .brand{flex-wrap:wrap}
+.reading nav.open{position:static;max-height:none}
+.reading body :is(.home .newsLayout,.home .guestGrid,.home .location,.home .roomGrid,.home .treatment,.home .story,.facts .wrap,.cards,.cards:not(.rooms),.split,.weatherGrid,.pageLinks,.albumGrid,.forecast,.withSide){
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))!important;gap:24px
+}
+.reading .withSide{display:flex;flex-direction:column}
+.reading .withSide>*{width:100%}
+.reading .tree>ul{columns:1}
+.reading .tree ul ul{padding-left:16px}
+.reading body .photos button{aspect-ratio:auto;overflow:visible}
+.reading .albumGrid .caption{position:static;padding:10px}
+.reading .albumGrid img{aspect-ratio:1.6;height:auto}
+.reading .albumGrid button>svg{display:none}
+.reading dialog{width:min(94vw,1000px);max-width:94vw;max-height:92dvh;border:3px solid;padding:12px}
+.reading dialog article{padding:8px}
+.reading dialog .cross{position:static;display:flex;margin-left:auto}
+.reading dialog h2{padding-right:0}
+.reading .frame,.reading .frame img{height:45dvh}
+.reading .photoNav{display:flex;justify-content:center}
+.reading[data-pictures="1"] main img{filter:grayscale(1)}
+.reading[data-pictures="2"] main :is(img,.roomPhoto,.roomDetail,.frame){display:none}
+.reading[data-pictures="2"] :is(.split,.home .story,.home .treatment){display:block}
+@media(max-width:600px){
+  .reading .mast .brand{flex:1 0 100%}
+  .reading body :is(.docFilters label,.docFilters select,.feedback,.story>div,.quick,.roomBody,.guest,.current,.forecast,.readings,dialog article){padding:8px}
+  .reading .wrap{width:91%}
+  .reading .mast .phone{flex-wrap:wrap}
+  .reading .feedback fieldset{display:flex}
+}
+@media(forced-colors:active){:focus-visible{outline:3px solid Highlight!important}button[aria-pressed=true]{border:3px double ButtonText!important}}

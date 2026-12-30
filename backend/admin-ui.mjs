@@ -1,9 +1,10 @@
 import {spawn,execFileSync} from 'node:child_process';
 import assert from 'node:assert/strict';
 import {randomBytes} from 'node:crypto';
-import {mkdtempSync,rmSync,readFileSync,writeFileSync} from 'node:fs';
+import {existsSync,mkdtempSync,rmSync,readFileSync,writeFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
+if(existsSync('hosting.local.php')) throw Error('Run tests only in a local workspace without hosting.local.php');
 const dir=mkdtempSync(resolve('var/auth-test-'));
 const env={...process.env,SITE_BACKUP_DIR:dir+"/backups",SITE_MEDIA_DIR:dir+"/media",SITE_SESSION_DIR:dir+'/sessions',SITE_DSN:'sqlite:'+dir+'/test.db'};
 const php=resolve('.runtime/php/php.exe');
@@ -23,7 +24,7 @@ try {
   const p=await browser.newPage({viewport:{width:1380,height:940},deviceScaleFactor:0.75})
   p.setDefaultTimeout(4000)
   p.on('response',r=>{if(r.status()>=400)console.log(r.url(),r.status())})
-  p.on('pageerror',e=>console.log(e.message))
+  const errors=[]; p.on('pageerror',e=>errors.push(e.message))
   p.on('dialog',d=>d.accept(d.type()==='prompt'?'ВОССТАНОВИТЬ':undefined))
   await p.goto(url+'/admin/')
   const at=s=>p.locator(s)
@@ -124,13 +125,22 @@ try {
   await at('.treePanel').waitFor()
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
   console.log('OK: login, draft, publish, public page, removal, files, reviews, staff, mobile')
+  assert.deepEqual(errors,[])
+  const fresh={...env,SITE_DSN:'sqlite:'+dir+'/fresh.db',SITE_MEDIA_DIR:dir+'/fresh-media'}
+  const restore=()=>execFileSync(php,[...args,'backend/first-restore.php',copies.items.find(x=>x.type==='manual').id],{env:fresh,stdio:'pipe'})
+  restore()
+  const inspect=code=>execFileSync(php,[...args,'-r',"require 'backend/backup.php'; $db=database(); "+code],{env:fresh})
+  const verify=()=>{
+    assert.deepEqual(JSON.parse(inspect('echo encodeData(publishedData($db));')),originalSite)
+    assert.deepEqual(inspect("readfile(mediaDir().'/'.$db->query('SELECT storage_key FROM media_files')->fetchColumn());"),bytes)
+    assert.equal(inspect("echo $db->query('SELECT COUNT(*) FROM staff')->fetchColumn();").toString(),'0')
+  }
+  verify()
+  assert.throws(restore)
+  verify()
+  console.log('OK: clean install, media integrity, no transferred accounts, second install refused')
 }finally{
   await browser?.close()
   if(server&&server.exitCode===null){server.kill();await new Promise(r=>server.once('exit',r))}
   rmSync(dir,{recursive:true,maxRetries:3})
 }
-
-
-
-
-

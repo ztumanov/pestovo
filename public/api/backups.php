@@ -32,6 +32,7 @@ try {
             $meta=checkArchive($tmp);
             $path=backupPath($meta['id']);
             if(is_file($path))failAuth(409);
+            requireBackupSpace(filesize($tmp),filesize($tmp));
             ensureCopy(move_uploaded_file($tmp,$path));
             recordAccess($db,$actor,$meta['id'],'backupImport');
             $message='Архив проверен и добавлен. Данные сайта не изменены.';
@@ -76,8 +77,9 @@ try {
         }
     }
     usort($items,fn($a,$b)=>$b['created']<=>$a['created']);
-    echo encodeData(['items'=>$items,'message'=>$message,'limit'=>ini_get('upload_max_filesize')]);
-}catch(InvalidArgumentException $e){failAuth(422);}
+    echo encodeData(['items'=>$items,'used'=>backupUsage(),'quota'=>backupQuota(),'message'=>$message,'limit'=>ini_get('upload_max_filesize')]);
+}catch(BackupCapacityException $e){failAuth(507);}
+catch(InvalidArgumentException $e){failAuth(422);}
 catch(Throwable $e){
     error_log('Backup: '.$e->getMessage().' at '.$e->getLine());
     failAuth(503);

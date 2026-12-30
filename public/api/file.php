@@ -7,7 +7,12 @@ try {
     if (!is_string($id) || !preg_match('/^[a-f0-9]{32}$/D',$id)) failAuth(404);
     $db=database();
     $file=mediaRow($db,$id);
-    if (!isset(mediaUsage($db,false)[$id])){
+    $column=$db->getAttribute(PDO::ATTR_DRIVER_NAME)==='mysql'?'BINARY payload':'payload';
+    $q=$db->prepare("SELECT 1 FROM site_sections WHERE INSTR($column, ?) > 0 LIMIT 1");
+    $q->execute([MEDIA_URL.$id]);
+    $published=(bool)$q->fetchColumn();
+    $q->closeCursor();
+    if (!$published){
         startStaffSession();
         requireRight($db,mediaRight($file['kind']));
         session_write_close();
@@ -19,7 +24,17 @@ try {
     if (!$handle) failAuth(404);
     $size=fstat($handle)['size'];
     $start=0; $end=$size-1;
-    header('Cache-Control: private, no-store');
+    if ($published){
+        $tag='"'.hash('sha256',$file['storage_key'].($thumb?'.thumb':'')).'"';
+        header('Cache-Control: private, no-cache');
+        header('ETag: '.$tag);
+        if (($_SERVER['HTTP_IF_NONE_MATCH']??'')===$tag && !isset($_SERVER['HTTP_RANGE'])){
+            http_response_code(304);
+            exit;
+        }
+    } else {
+        header('Cache-Control: private, no-store');
+    }
     header('X-Content-Type-Options: nosniff');
     header("Content-Security-Policy: sandbox; default-src 'none'");
     header('Cross-Origin-Resource-Policy: same-origin');
